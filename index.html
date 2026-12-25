@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Hara Center – La Nuova Estetica, centro estetico in Via della Colombella 13, Palestrina (RM). Anteprima demo.">
+<meta name="theme-color" content="#FAF8F5">
+<title>Hara Center – La Nuova Estetica · Palestrina (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F5; --bg-2:#F3EEE7; --ink:#1E1B18; --muted:#6B635B;
+    --gold:#B8956A; --gold-deep:#8F6F47; --sage:#6E7F72; --sage-soft:#E4EAE4;
+    --line:#E6DFD5; --card:#FFFFFF; --radius:18px;
+    --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:76px}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  img,svg{display:block; max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif); font-weight:500; line-height:1.08; margin:0; letter-spacing:-.01em}
+  .wrap{width:min(1120px, 100% - 40px); margin-inline:auto}
+  .skip{position:absolute; left:-999px; top:8px; background:#fff; padding:8px 12px; z-index:100}
+  .skip:focus{left:8px}
+
+  /* Demo bar */
+  .demo-bar{background:#1E1B18; color:#F3EEE7; font-size:12.5px; letter-spacing:.01em; text-align:center; padding:8px 16px; line-height:1.4}
+  .demo-bar span{color:#D9C3A3}
+
+  /* Header */
+  header.site{position:sticky; top:0; z-index:50; background:rgba(250,248,245,.88); backdrop-filter:saturate(140%) blur(10px); -webkit-backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--line)}
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none}
+  .brand .mark{width:36px; height:36px; border-radius:50%; border:1px solid var(--gold); display:grid; place-items:center; font-family:var(--serif); font-size:20px; color:var(--gold-deep); background:#fff}
+  .brand b{font-family:var(--serif); font-weight:600; font-size:22px; letter-spacing:.01em}
+  .brand small{display:block; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--sage); margin-top:-3px}
+  .nav-links{display:none; gap:26px; font-size:14px}
+  .nav-links a{text-decoration:none; color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:13px 22px; font:500 15px/1 var(--sans); text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease, border-color .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--ink); color:#FAF8F5}
+  .btn-primary:hover{background:#3a332d}
+  .btn-ghost{border-color:#CFC5B8; color:var(--ink); background:transparent}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn-gold{background:var(--gold); color:#1E1B18}
+  .btn-gold:hover{background:#c7a57c}
+  .btn-sm{padding:9px 14px; font-size:13.5px}
+  :focus-visible{outline:2px solid var(--gold-deep); outline-offset:3px}
+
+  /* Hero */
+  .hero{padding:48px 0 36px; position:relative; overflow:hidden}
+  .hero-grid{display:grid; gap:36px; align-items:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); font-weight:500}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--gold)}
+  .hero h1{font-size:clamp(42px, 9.5vw, 76px); margin:16px 0 18px}
+  .hero h1 em{font-style:italic; color:var(--gold-deep)}
+  .hero p.lead{font-size:17px; color:var(--muted); max-width:34em; margin:0 0 26px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:26px; font-size:13.5px; color:var(--muted)}
+  .hero-meta span{display:inline-flex; align-items:center; gap:7px}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--gold); display:inline-block}
+
+  .hero-art{position:relative; min-height:300px; border-radius:220px 220px var(--radius) var(--radius); background:linear-gradient(160deg,#EFE6DA 0%, #E3D5C3 55%, #D8CBBA 100%); overflow:hidden; display:grid; place-items:center}
+  .hero-art .ring{position:absolute; width:78%; aspect-ratio:1; border-radius:50%; border:1px solid rgba(184,149,106,.55)}
+  .hero-art .ring.r2{width:58%; border-color:rgba(110,127,114,.45)}
+  .hero-art .mono{font-family:var(--serif); font-size:clamp(90px, 22vw, 150px); color:rgba(30,27,24,.82); line-height:1; position:relative}
+  .hero-art .cap{position:absolute; bottom:22px; left:0; right:0; text-align:center; font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:#5d534a}
+  .hero-art .leaf{position:absolute; top:26px; right:26px; width:54px; opacity:.8}
+
+  /* Promo */
+  .promo{margin:10px 0 20px}
+  .promo-card{display:grid; gap:18px; align-items:center; background:linear-gradient(120deg,#24302A 0%, #2E3A33 60%, #3A463E 100%); color:#F7F3EC; border-radius:var(--radius); padding:26px 24px; position:relative; overflow:hidden}
+  .promo-card::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(184,149,106,.45)}
+  .promo-card::before{content:""; position:absolute; right:-20px; top:-20px; width:150px; height:150px; border-radius:50%; border:1px solid rgba(184,149,106,.3)}
+  .promo-tag{display:inline-block; font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:#E3CBA8; font-weight:600}
+  .promo-card h2{font-size:clamp(28px, 5.5vw, 40px); margin:8px 0 6px}
+  .promo-card p{margin:0; color:#D5D9D3; font-size:14.5px}
+  .promo-card .btn{justify-self:start; position:relative; z-index:1}
+
+  /* Sections */
+  section{padding:56px 0}
+  .sec-head{display:grid; gap:10px; margin-bottom:26px}
+  .sec-head h2{font-size:clamp(34px, 6.5vw, 50px)}
+  .sec-head p{margin:0; color:var(--muted); max-width:40em}
+  .note{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; color:var(--gold-deep); background:#F4EBDD; border:1px solid #E8D9C2; border-radius:999px; padding:5px 12px; justify-self:start}
+
+  /* Tabs */
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; padding:10px 16px; font:500 14px/1 var(--sans); cursor:pointer; transition:all .15s ease}
+  .tab[aria-selected="true"]{background:var(--sage); border-color:var(--sage); color:#fff}
+  .tab:hover{border-color:var(--sage)}
+
+  .treat-grid{display:grid; gap:14px; margin-top:8px}
+  .treat{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; display:grid; gap:12px; transition:box-shadow .2s ease, transform .2s ease}
+  .treat:hover{box-shadow:0 10px 30px -18px rgba(30,27,24,.35); transform:translateY(-2px)}
+  .treat .cat{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--sage); font-weight:600}
+  .treat h3{font-size:25px; margin-top:4px}
+  .treat p{margin:6px 0 0; color:var(--muted); font-size:14.5px}
+  .treat-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px dashed var(--line); padding-top:12px}
+  .treat-meta{font-size:13.5px; color:var(--muted)}
+  .treat-meta b{color:var(--ink); font-weight:600; font-size:16px}
+  .treat .btn{border-color:#D8CBBA}
+  .treat .btn:hover{background:var(--ink); color:#FAF8F5; border-color:var(--ink)}
+
+  /* Booking */
+  .booking{background:var(--bg-2)}
+  .book-grid{display:grid; gap:28px}
+  form.book{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px; display:grid; gap:16px}
+  .field{display:grid; gap:6px}
+  .field label{font-size:13.5px; font-weight:500}
+  .field input, .field select, .field textarea{width:100%; font:400 16px/1.4 var(--sans); color:var(--ink); background:#FCFAF7; border:1px solid #DDD4C8; border-radius:12px; padding:12px 14px}
+  .field textarea{min-height:96px; resize:vertical}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,149,106,.22)}
+  .row2{display:grid; gap:16px}
+  .form-note{font-size:13px; color:var(--muted); margin:0}
+  .result{display:none; border:1px solid #CFD9D0; background:var(--sage-soft); border-radius:14px; padding:14px 16px; font-size:14.5px}
+  .result.show{display:block}
+  .result a{color:var(--gold-deep); font-weight:600}
+  .err{color:#9B3D2E; font-size:13px; display:none}
+  .err.show{display:block}
+
+  .steps{display:grid; gap:14px; align-content:start}
+  .step{display:flex; gap:14px; align-items:flex-start}
+  .step .n{flex:0 0 34px; height:34px; border-radius:50%; border:1px solid var(--gold); display:grid; place-items:center; font-family:var(--serif); font-size:18px; color:var(--gold-deep); background:#fff}
+  .step b{display:block; font-weight:600}
+  .step span{color:var(--muted); font-size:14.5px}
+
+  /* Info */
+  .info-grid{display:grid; gap:16px}
+  .info-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .info-card h3{font-size:24px; margin-bottom:10px}
+  .info-card p{margin:0 0 6px; color:var(--muted)}
+  .info-card a.link{color:var(--gold-deep); text-decoration:underline; text-underline-offset:3px; word-break:break-word}
+  .map-card{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:
+     linear-gradient(0deg, rgba(250,248,245,.2), rgba(250,248,245,.2)),
+     repeating-linear-gradient(28deg, #EFE9E0 0 22px, #E8E1D6 22px 24px),
+     #EFE9E0;
+     min-height:220px; display:grid; place-items:center; text-align:center; padding:24px; position:relative}
+  .pin{width:46px; height:46px; border-radius:50% 50% 50% 0; background:var(--gold); transform:rotate(-45deg); margin:0 auto 18px; display:grid; place-items:center; box-shadow:0 8px 20px -8px rgba(30,27,24,.4)}
+  .pin i{width:16px; height:16px; border-radius:50%; background:#fff; transform:rotate(45deg); display:block}
+  .map-card b{font-family:var(--serif); font-weight:500; font-size:24px; display:block; margin-bottom:4px}
+  .map-card p{margin:0 0 14px; color:var(--muted); font-size:14.5px}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 36px; color:var(--muted); font-size:13.5px}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between}
+
+  /* Mobile sticky CTA */
+  .mobile-cta{position:fixed; left:12px; right:12px; bottom:12px; z-index:60; display:flex; box-shadow:0 12px 30px -12px rgba(30,27,24,.5); border-radius:999px}
+  .mobile-cta .btn{width:100%}
+  body{padding-bottom:76px}
+
+  @media (min-width:720px){
+    .nav-links{display:flex}
+    .treat-grid{grid-template-columns:repeat(2,1fr)}
+    .row2{grid-template-columns:1fr 1fr}
+    .info-grid{grid-template-columns:1fr 1fr}
+    .promo-card{grid-template-columns:1fr auto; padding:30px 34px}
+    .mobile-cta{display:none}
+    body{padding-bottom:0}
+  }
+  @media (min-width:960px){
+    .hero{padding:76px 0 56px}
+    .hero-grid{grid-template-columns:1.15fr .85fr; gap:56px}
+    .hero-art{min-height:460px}
+    .book-grid{grid-template-columns:.8fr 1.2fr; gap:48px}
+    .treat-grid{grid-template-columns:repeat(2,1fr)}
+    section{padding:76px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+
+<div class="demo-bar">Anteprima demo realizzata per <span>Hara Center – La Nuova Estetica</span> · Testi e prezzi di esempio personalizzabili</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Hara Center – La Nuova Estetica">
+      <span class="mark" aria-hidden="true">H</span>
+      <span><b>Hara Center</b><small>La Nuova Estetica</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principale">
+      <a href="#trattamenti">Trattamenti</a>
+      <a href="#prenota">Prenota</a>
+      <a href="#dove">Dove siamo</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#prenota">Prenota</a>
+  </div>
+</header>
+
+<main id="contenuto">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Centro estetico · Palestrina</span>
+        <h1 id="hero-title">La tua bellezza, <em>curata ogni giorno</em> a Palestrina</h1>
+        <p class="lead">Trattamenti viso, corpo, epilazione laser e cura dello sguardo in un ambiente accogliente. Scegli il trattamento e richiedi il tuo appuntamento in pochi secondi.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#prenota">Prenota una consulenza</a>
+          <a class="btn btn-ghost" href="#trattamenti">Scopri i trattamenti</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="dot"></i>Via della Colombella, 13</span>
+          <span><i class="dot"></i>Consulenza personalizzata</span>
+          <span><i class="dot"></i>Richiesta via email</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <svg class="leaf" viewBox="0 0 64 64" fill="none"><path d="M52 10C30 12 14 28 12 52c22-2 38-18 40-42Z" stroke="#6E7F72" stroke-width="1.5"/><path d="M16 48C26 36 36 26 48 16" stroke="#6E7F72" stroke-width="1.2"/></svg>
+        <div class="mono">H</div>
+        <div class="cap">La Nuova Estetica</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap promo">
+    <div class="promo-card">
+      <div>
+        <span class="promo-tag">Promo del Mese</span>
+        <h2>Trattamento Viso &amp; Anti-Age</h2>
+        <p>Richiedi disponibilità · Promo mensile personalizzabile: ogni mese si aggiorna con la vostra offerta.</p>
+      </div>
+      <a class="btn btn-gold" href="#prenota" data-select="Promo del Mese — Trattamento Viso &amp; Anti-Age">Richiedi disponibilità</a>
+    </div>
+  </div>
+
+  <section id="trattamenti" aria-labelledby="treat-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">I trattamenti</span>
+        <h2 id="treat-title">Un percorso su misura per te</h2>
+        <p>Sfoglia le categorie e tocca “Richiedi” sul trattamento che ti interessa: lo ritroverai già selezionato nella richiesta di appuntamento.</p>
+        <span class="note">Listino di esempio personalizzabile</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Categorie trattamenti" id="tabs"></div>
+      <div class="treat-grid" id="treat-grid" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="booking" id="prenota" aria-labelledby="book-title">
+    <div class="wrap book-grid">
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">Appuntamenti</span>
+          <h2 id="book-title">Richiedi il tuo appuntamento</h2>
+          <p>Compila la richiesta: si aprirà la tua email con il messaggio già pronto per Hara Center. Il centro ti ricontatterà per confermare giorno e orario.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><b>Scegli il trattamento</b><span>Dalla lista oppure direttamente nel modulo.</span></div></div>
+          <div class="step"><span class="n">2</span><div><b>Indica giorno e fascia</b><span>Mattina, pomeriggio o il giorno che preferisci.</span></div></div>
+          <div class="step"><span class="n">3</span><div><b>Invia la richiesta</b><span>Arriva a haracenter@hotmail.it, pronta da leggere.</span></div></div>
+        </div>
+      </div>
+
+      <form class="book" id="book-form" novalidate>
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Il tuo nome" required>
+          <span class="err" id="err-nome">Inserisci il tuo nome.</span>
+        </div>
+        <div class="field">
+          <label for="trattamento">Trattamento selezionato</label>
+          <select id="trattamento" name="trattamento"></select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="giorno">Giorno preferito</label>
+            <input id="giorno" name="giorno" type="text" placeholder="Es. martedì, oppure 12 gennaio">
+          </div>
+          <div class="field">
+            <label for="fascia">Fascia preferita</label>
+            <select id="fascia" name="fascia">
+              <option value="">Nessuna preferenza</option>
+              <option>Mattina</option>
+              <option>Pomeriggio</option>
+              <option>Sera</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="note">Note</label>
+          <textarea id="note" name="note" placeholder="Eventuali richieste o domande (facoltativo)"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Prepara la richiesta via email</button>
+        <p class="form-note">Nessun dato viene salvato su questo sito: la richiesta si apre nella tua app di posta.</p>
+        <div class="result" id="result" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="dove" aria-labelledby="info-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Contatti</span>
+        <h2 id="info-title">Dove siamo</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Hara Center – La Nuova Estetica</h3>
+          <p>Via della Colombella, 13<br>00036 Palestrina (RM)</p>
+          <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Hara+Center+Via+della+Colombella+13+Palestrina" target="_blank" rel="noopener">Apri in Google Maps</a></p>
+          <p style="margin-top:14px">Email: <a class="link" href="mailto:haracenter@hotmail.it">haracenter@hotmail.it</a></p>
+          <p style="margin-top:14px"><b style="color:var(--ink); font-weight:500">Orari:</b> Orari da confermare</p>
+        </div>
+        <div class="map-card">
+          <div>
+            <div class="pin" aria-hidden="true"><i></i></div>
+            <b>Via della Colombella, 13</b>
+            <p>00036 Palestrina (RM)</p>
+            <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Hara+Center+Via+della+Colombella+13+Palestrina" target="_blank" rel="noopener">Indicazioni stradali</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Hara Center – La Nuova Estetica · Palestrina (RM)</span>
+    <span>Anteprima demo · contenuti di esempio</span>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn-primary" href="#prenota">Prenota una consulenza</a></div>
+
+<script>
+(function () {
+  "use strict";
+  var EMAIL = "haracenter@hotmail.it";
+  var PROMO = "Promo del Mese — Trattamento Viso & Anti-Age";
+
+  var categories = [
+    { id: "viso", label: "Viso & Anti-Age" },
+    { id: "corpo", label: "Corpo & Rimodellamento" },
+    { id: "laser", label: "Epilazione Laser" },
+    { id: "mani", label: "Mani, Piedi & Sguardo" }
+  ];
+
+  var treatments = [
+    { cat: "viso", name: "Pulizia viso profonda", desc: "Detersione, esfoliazione e trattamento purificante per una pelle luminosa.", dur: "60 min", price: "45 €" },
+    { cat: "viso", name: "Trattamento viso anti-age", desc: "Percorso nutriente e tonificante per attenuare i segni del tempo.", dur: "75 min", price: "70 €" },
+    { cat: "viso", name: "Radiofrequenza viso", desc: "Stimolazione del collagene per un effetto liftante naturale.", dur: "50 min", price: "60 €" },
+    { cat: "viso", name: "Peeling delicato", desc: "Rinnova la superficie cutanea e uniforma l'incarnato.", dur: "45 min", price: "50 €" },
+
+    { cat: "corpo", name: "Massaggio drenante", desc: "Manualità leggere per favorire il drenaggio dei liquidi.", dur: "50 min", price: "45 €" },
+    { cat: "corpo", name: "Trattamento rimodellante", desc: "Azione mirata su adipe e ritenzione, con manualità e attivi specifici.", dur: "60 min", price: "65 €" },
+    { cat: "corpo", name: "Pressoterapia", desc: "Compressione sequenziale per gambe leggere e toniche.", dur: "40 min", price: "35 €" },
+    { cat: "corpo", name: "Scrub corpo", desc: "Esfoliazione completa per una pelle morbida e levigata.", dur: "40 min", price: "40 €" },
+
+    { cat: "laser", name: "Laser ascelle", desc: "Seduta rapida di epilazione laser.", dur: "20 min", price: "30 €" },
+    { cat: "laser", name: "Laser inguine", desc: "Epilazione laser mirata, delicata sulla pelle.", dur: "25 min", price: "40 €" },
+    { cat: "laser", name: "Laser gambe intere", desc: "Trattamento completo per gambe lisce a lungo.", dur: "45 min", price: "70 €" },
+    { cat: "laser", name: "Laser viso", desc: "Epilazione laser per baffetti, mento e basette.", dur: "20 min", price: "35 €" },
+
+    { cat: "mani", name: "Manicure", desc: "Cura di mani e unghie con smalto a scelta.", dur: "40 min", price: "25 €" },
+    { cat: "mani", name: "Pedicure estetico", desc: "Trattamento completo per piedi curati e morbidi.", dur: "50 min", price: "35 €" },
+    { cat: "mani", name: "Laminazione ciglia", desc: "Ciglia incurvate e definite, effetto naturale.", dur: "60 min", price: "45 €" },
+    { cat: "mani", name: "Definizione sopracciglia", desc: "Modellatura e definizione per uno sguardo armonioso.", dur: "30 min", price: "20 €" }
+  ];
+
+  var tabsEl = document.getElementById("tabs");
+  var gridEl = document.getElementById("treat-grid");
+  var selectEl = document.getElementById("trattamento");
+  var current = categories[0].id;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function labelOf(id) {
+    for (var i = 0; i < categories.length; i++) if (categories[i].id === id) return categories[i].label;
+    return "";
+  }
+
+  function renderTabs() {
+    tabsEl.innerHTML = categories.map(function (c) {
+      return '<button type="button" class="tab" role="tab" id="tab-' + c.id + '" data-cat="' + c.id + '" aria-selected="' + (c.id === current) + '" aria-controls="treat-grid">' + esc(c.label) + "</button>";
+    }).join("");
+  }
+
+  function renderTreatments() {
+    var list = treatments.filter(function (t) { return t.cat === current; });
+    gridEl.setAttribute("aria-labelledby", "tab-" + current);
+    gridEl.innerHTML = list.map(function (t) {
+      return '<article class="treat">' +
+        '<div><span class="cat">' + esc(labelOf(t.cat)) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.desc) + "</p></div>" +
+        '<div class="treat-foot"><span class="treat-meta">' + esc(t.dur) + ' · <b>' + esc(t.price) + "</b></span>" +
+        '<button type="button" class="btn btn-ghost btn-sm" data-select="' + esc(t.name) + '">Richiedi</button></div>' +
+        "</article>";
+    }).join("");
+  }
+
+  function fillSelect() {
+    var html = '<option value="Consulenza personalizzata">Consulenza personalizzata</option>';
+    html += '<option value="' + esc(PROMO) + '">' + esc(PROMO) + "</option>";
+    categories.forEach(function (c) {
+      html += '<optgroup label="' + esc(c.label) + '">';
+      treatments.filter(function (t) { return t.cat === c.id; }).forEach(function (t) {
+        html += '<option value="' + esc(t.name) + '">' + esc(t.name) + "</option>";
+      });
+      html += "</optgroup>";
+    });
+    selectEl.innerHTML = html;
+  }
+
+  tabsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab");
+    if (!btn) return;
+    current = btn.getAttribute("data-cat");
+    renderTabs();
+    renderTreatments();
+    var again = document.getElementById("tab-" + current);
+    if (again) again.focus({ preventScroll: true });
+  });
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-select]");
+    if (!el) return;
+    var value = el.getAttribute("data-select");
+    selectEl.value = value;
+    var target = document.getElementById("prenota");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () {
+      var nome = document.getElementById("nome");
+      if (nome && !nome.value) nome.focus({ preventScroll: true });
+    }, 500);
+  });
+
+  var form = document.getElementById("book-form");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = document.getElementById("nome");
+    var err = document.getElementById("err-nome");
+    if (!nome.value.trim()) {
+      err.classList.add("show");
+      nome.focus();
+      return;
+    }
+    err.classList.remove("show");
+
+    var trattamento = selectEl.value;
+    var giorno = document.getElementById("giorno").value.trim();
+    var fascia = document.getElementById("fascia").value;
+    var note = document.getElementById("note").value.trim();
+
+    var subject = "Richiesta appuntamento — " + trattamento;
+    var body = [
+      "Buongiorno Hara Center,",
+      "",
+      "vorrei richiedere un appuntamento.",
+      "",
+      "Nome: " + nome.value.trim(),
+      "Trattamento: " + trattamento,
+      "Giorno preferito: " + (giorno || "da concordare"),
+      "Fascia preferita: " + (fascia || "nessuna preferenza"),
+      "Note: " + (note || "—"),
+      "",
+      "Grazie!"
+    ].join("\n");
+
+    var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var result = document.getElementById("result");
+    result.innerHTML = "Richiesta pronta. Se l'app di posta non si è aperta, <a href=\"" + href + "\">tocca qui per inviarla a " + EMAIL + "</a>.";
+    result.classList.add("show");
+    window.location.href = href;
+  });
+
+  document.getElementById("nome").addEventListener("input", function () {
+    document.getElementById("err-nome").classList.remove("show");
+  });
+
+  // Hide the mobile sticky CTA while the booking section is on screen
+  var mobileCta = document.querySelector(".mobile-cta");
+  var booking = document.getElementById("prenota");
+  if (mobileCta && booking && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      mobileCta.style.display = entries[0].isIntersecting && window.innerWidth < 720 ? "none" : "";
+    }, { threshold: 0.15 }).observe(booking);
+  }
+
+  fillSelect();
+  renderTabs();
+  renderTreatments();
+})();
+</script>
+</body>
+</html>
